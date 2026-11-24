@@ -3,7 +3,7 @@ using Godot.Collections;
 using System;
 
 using Matrix = System.Numerics.Matrix4x4;
-using Vector3 = System.Numerics.Vector3;
+using Vector3 = BulletSharp.Math.Vector3;
 
 namespace Mmd.addons.MMDImport
 {
@@ -55,8 +55,8 @@ namespace Mmd.addons.MMDImport
             float friction = (float)meta["friction"];
             float restitution = (float)meta["bounce"];
             var worldTransform = MMDPhysicsHelper.GetMatrix(position, rotation);
-            MotionState motionState = new DefaultMotionState(worldTransform);
-            motionState.WorldTransform = worldTransform;
+            MotionState motionState = new DefaultMotionState(worldTransform.ToBulletSharp());
+            motionState.WorldTransform = worldTransform.ToBulletSharp();
             CollisionShape collisionShape;
             switch (shape)
             {
@@ -114,12 +114,12 @@ namespace Mmd.addons.MMDImport
 
 
             Matrix t0 = MMDPhysicsHelper.GetMatrix(position, rotation);
-            var t1 = t0 * r1.WorldTransform.Invert();
-            var t2 = t0 * r2.WorldTransform.Invert();
+            var t1 = t0 * r1.WorldTransform.ToSystemNumerics().Invert();
+            var t2 = t0 * r2.WorldTransform.ToSystemNumerics().Invert();
             //var t1 = t0 * invertR1;
             //var t2 = t0 * invertR2;
 
-            var joint = new Generic6DofSpringConstraint(r1, r2, t1, t2, true);
+            var joint = new Generic6DofSpringConstraint(r1, r2, t1.ToBulletSharp(), t2.ToBulletSharp(), true);
 
             joint.LinearLowerLimit = GetVector3(linearMin);
             joint.LinearUpperLimit = GetVector3(linearMax);

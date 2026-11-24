@@ -4,6 +4,6 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="RhuBulletSharp" Version="1.2.5" />
+    <PackageReference Include="BulletSharp.PureCSharp" Version="0.1.0" />
   </ItemGroup>
 </Project>

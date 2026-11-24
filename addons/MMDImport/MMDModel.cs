@@ -127,18 +127,18 @@ namespace Mmd.addons.MMDImport
 
             public void SetTransform(Matrix transform)
             {
-                rigidBody.MotionState.WorldTransform = offset * transform;
+                rigidBody.MotionState.WorldTransform = (offset * transform).ToBulletSharp();
             }
 
             public void SetTransform2(Matrix transform)
             {
-                rigidBody.WorldTransform = offset * transform;
+                rigidBody.WorldTransform = (offset * transform).ToBulletSharp();
                 rigidBody.MotionState.WorldTransform = rigidBody.WorldTransform;
             }
 
             public Matrix GetTransform2()
             {
-                return invertOffset * rigidBody.MotionState.WorldTransform;
+                return invertOffset * rigidBody.MotionState.WorldTransform.ToSystemNumerics();
             }
         }
         class MMDJoint
@@ -218,13 +218,13 @@ namespace Mmd.addons.MMDImport
                 Matrix offset;
                 if (index < 0)
                 {
-                    offset = rigidBody.WorldTransform;
+                    offset = rigidBody.WorldTransform.ToSystemNumerics();
                 }
                 else
                 {
                     var mmdBone = mmdBones[index];
                     mmdBone.isPhysicsBone = type != 0;
-                    offset = rigidBody.WorldTransform * mmdBone.globalRestTransform.Invert();
+                    offset = rigidBody.WorldTransform.ToSystemNumerics() * mmdBone.globalRestTransform.Invert();
                 }
 
                 var physicsBone = new PhysicsBone()
